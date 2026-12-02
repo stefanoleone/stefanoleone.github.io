@@ -214,6 +214,12 @@
   margin-bottom: var(--space-lg);
 }
 
+.about-text p a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 @media (max-width: 768px) {
   .about-content {
     grid-template-columns: 1fr;
