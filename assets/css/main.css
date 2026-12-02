@@ -286,8 +286,39 @@
 }
 
 .experience-content {
+  display: grid;
+  gap: var(--space-xl);
   max-width: 900px;
   margin: 0 auto;
+}
+
+.granid-logo {
+  width: 100%;
+  max-width: 200px;
+  align-self: center;
+  justify-self: center;
+  background: #fff;
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-xl);
+}
+
+.granid-logo img {
+  width: 100%;
+  height: auto;
+}
+
+.experience-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+}
+
+.experience-links a:not(.btn) {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .experience-card {
