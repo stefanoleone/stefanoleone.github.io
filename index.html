@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="/assets/css/variables.css">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/components.css">
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/main.css?v=2">
 
   <script src="/assets/js/theme.js"></script>
 
@@ -99,21 +99,23 @@
             <div class="links"><a href="https://granid.ch/" target="_blank" rel="noopener noreferrer">Visit granid.ch</a><a href="https://www.linkedin.com/company/granid" target="_blank" rel="noopener noreferrer">Granid on LinkedIn</a></div>
           </div>
         </div>
-        <fieldset class="gallery-controls" hidden>
+        <fieldset class="gallery-controls">
           <legend class="eyebrow">Product views</legend>
-          <button type="button" aria-pressed="true" aria-controls="granid-review">Contract review</button>
-          <button type="button" aria-pressed="false" aria-controls="granid-workspace">Legal research</button>
+          <input type="radio" name="granid-view" id="view-review" aria-controls="granid-review" checked>
+          <label for="view-review">Contract review</label>
+          <input type="radio" name="granid-view" id="view-research" aria-controls="granid-workspace">
+          <label for="view-research">Legal research</label>
+          <div class="gallery">
+            <figure id="granid-review" class="product-shot">
+              <a href="/assets/images/granid-review.webp" aria-label="Open full-size contract review image"><img src="/assets/images/granid-review.webp" alt="NDA comparison table beside the highlighted clause in the original document" width="1600" height="1000" loading="lazy"></a>
+              <figcaption>Contract review · From a table cell to the clause in the original NDA.</figcaption>
+            </figure>
+            <figure id="granid-workspace" class="product-shot">
+              <a href="/assets/images/granid-workspace.webp" aria-label="Open full-size workspace image"><img src="/assets/images/granid-workspace.webp" alt="Research answer with verified citations to Swiss case law and legal commentary" width="1600" height="1000" loading="lazy"></a>
+              <figcaption>Legal research · A research answer alongside the decisions it cites.</figcaption>
+            </figure>
+          </div>
         </fieldset>
-        <div class="gallery">
-          <figure id="granid-review" class="product-shot">
-            <a href="/assets/images/granid-review.webp" aria-label="Open full-size contract review image"><img src="/assets/images/granid-review.webp" alt="NDA comparison table beside the highlighted clause in the original document" width="1600" height="1000" loading="lazy"></a>
-            <figcaption>Contract review · From a table cell to the clause in the original NDA.</figcaption>
-          </figure>
-          <figure id="granid-workspace" class="product-shot">
-            <a href="/assets/images/granid-workspace.webp" aria-label="Open full-size workspace image"><img src="/assets/images/granid-workspace.webp" alt="Research answer with verified citations to Swiss case law and legal commentary" width="1600" height="1000" loading="lazy"></a>
-            <figcaption>Legal research · A research answer alongside the decisions it cites.</figcaption>
-          </figure>
-        </div>
       </article>
 
       <article id="cardano" aria-labelledby="cardano-title" class="cardano">
@@ -159,6 +161,12 @@
           <h3 class="eyebrow">Latest 3 issues</h3>
           <ol class="issue-list">
             <li>
+              <a href="https://www.linkedin.com/pulse/off-switch-you-dont-control-stefano-leone-exehe/" target="_blank" rel="noopener noreferrer">
+                <img src="/assets/images/newsletter/off-switch.webp" width="160" height="90" loading="lazy" alt="">
+                <span>The off switch you don't control</span>
+              </a>
+            </li>
+            <li>
               <a href="https://www.linkedin.com/pulse/1-pm-full-team-output-how-i-built-my-development-system-stefano-leone-sxmse" target="_blank" rel="noopener noreferrer">
                 <img src="/assets/images/newsletter/claude-code.webp" width="160" height="90" loading="lazy" alt="">
                 <span>1 PM, Full Team Output: How I Built My Development System with Claude Code</span>
@@ -168,12 +176,6 @@
               <a href="https://www.linkedin.com/pulse/supercharging-developer-docs-how-jina-embeddings-v4-reinvents-leone-bsqde" target="_blank" rel="noopener noreferrer">
                 <img src="/assets/images/newsletter/jina-embeddings.webp" width="160" height="90" loading="lazy" alt="">
                 <span>Supercharging Developer Docs: How Jina Embeddings v4 Reinvents RAG</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/pulse/beyond-human-limits-absolute-zero-ai-revolutionizes-software-leone-1c3ce" target="_blank" rel="noopener noreferrer">
-                <img src="/assets/images/newsletter/absolute-zero.webp" width="160" height="90" loading="lazy" alt="">
-                <span>Beyond Human Limits: ‘Absolute Zero’ AI Revolutionizes Software Development</span>
               </a>
             </li>
           </ol>
@@ -195,6 +197,6 @@
       <div class="colophon"><span>© 2026 Stefano Leone</span><a href="#hero">Back to top</a></div>
     </div>
   </footer>
-  <script src="/assets/js/animations.js"></script>
+  <script src="/assets/js/animations.js?v=2"></script>
 </body>
 </html>

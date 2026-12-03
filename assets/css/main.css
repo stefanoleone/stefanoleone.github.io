@@ -103,11 +103,12 @@
   color: #20221e;
 }
 .gallery-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .6rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  gap: 1.25rem .6rem;
   min-inline-size: 0;
-  margin: 0 0 1.25rem;
+  margin: 0;
   padding: 0;
   border: 0;
 }
@@ -116,7 +117,17 @@
   padding: 0;
   color: var(--muted);
 }
-.gallery-controls button {
+.gallery-controls input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.gallery-controls label {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
   min-height: 48px;
   padding: .65rem 1.35rem;
   border: 1px solid var(--ink);
@@ -125,15 +136,26 @@
   color: var(--ink);
   font: 600 1rem/1.25 var(--font-sans);
 }
-.gallery-controls button:hover {
+.gallery-controls label:hover {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
-.gallery-controls button[aria-pressed="true"] {
+.gallery-controls input:checked + label {
   background: var(--orange);
   color: var(--night);
   border-color: var(--night);
   box-shadow: inset 0 -3px var(--night);
+}
+.gallery-controls input:focus-visible + label {
+  outline: 3px solid #3985ff;
+  outline-offset: 4px;
+}
+.gallery-controls .gallery {
+  grid-column: 1 / -1;
+}
+#view-review:checked ~ .gallery #granid-workspace,
+#view-research:checked ~ .gallery #granid-review {
+  display: none;
 }
 .product-shot a {
   display: block;
@@ -149,11 +171,8 @@
   text-align: center;
   margin-top: 1.25rem;
 }
-.product-shot:not([hidden]) + .product-shot:not([hidden]) {
-  margin-top: 1.5rem;
-}
 @media (prefers-reduced-motion: no-preference) {
-  .product-shot:not([hidden]) img {
+  .product-shot img {
     animation: appear .35s ease-out;
   }
   @keyframes appear {
@@ -332,8 +351,10 @@
   .project-head {
     gap: 1rem;
   }
-  .gallery-controls button {
-    flex: 1 1 8rem;
+  .gallery-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gallery-controls label {
     padding-inline: .6rem;
   }
   .portfolio-count {

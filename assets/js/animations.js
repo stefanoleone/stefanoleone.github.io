@@ -49,22 +49,6 @@
     });
   }
 
-  const controls = document.querySelector('.gallery-controls');
-  const buttons = controls.querySelectorAll('button');
-  function selectSlide(index) {
-    buttons.forEach(function(button, position) {
-      const selected = position === index;
-      button.setAttribute('aria-pressed', String(selected));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
-    });
-  }
-
-  buttons.forEach(function(button, index) {
-    button.addEventListener('click', function() { selectSlide(index); });
-  });
-  selectSlide(0);
-  controls.hidden = false;
-
   // Attribute names and labels match the existing Analytics events.
   document.addEventListener('click', function(event) {
     const link = event.target.closest('a[data-event]');
