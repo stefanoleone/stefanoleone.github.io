@@ -99,11 +99,12 @@
             <div class="links"><a href="https://granid.ch/" target="_blank" rel="noopener noreferrer">Visit granid.ch</a><a href="https://www.linkedin.com/company/granid" target="_blank" rel="noopener noreferrer">Granid on LinkedIn</a></div>
           </div>
         </div>
-        <div class="gallery" aria-label="Granid product gallery">
-          <div class="gallery-controls" hidden>
-            <button type="button" aria-pressed="true" aria-controls="granid-review">Review</button>
-            <button type="button" aria-pressed="false" aria-controls="granid-workspace">Research</button>
-          </div>
+        <fieldset class="gallery-controls" hidden>
+          <legend class="eyebrow">Product views</legend>
+          <button type="button" aria-pressed="true" aria-controls="granid-review">Contract review</button>
+          <button type="button" aria-pressed="false" aria-controls="granid-workspace">Legal research</button>
+        </fieldset>
+        <div class="gallery">
           <figure id="granid-review" class="product-shot">
             <a href="/assets/images/granid-review.webp" aria-label="Open full-size contract review image"><img src="/assets/images/granid-review.webp" alt="NDA comparison table beside the highlighted clause in the original document" width="1600" height="1000" loading="lazy"></a>
             <figcaption>Contract review · From a table cell to the clause in the original NDA.</figcaption>

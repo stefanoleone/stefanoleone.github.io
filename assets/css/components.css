@@ -3,7 +3,7 @@
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
-.eyebrow, .colophon, .gallery-controls, .product-shot figcaption {
+.eyebrow, .colophon, .product-shot figcaption {
   font-family: var(--font-mono);
   font-size: .875rem;
 }
