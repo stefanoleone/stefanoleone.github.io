@@ -157,10 +157,15 @@
 #view-research:checked ~ .gallery #granid-review {
   display: none;
 }
-.product-shot a {
+.image-opener {
   display: block;
+  width: 100%;
   max-width: 64rem;
   margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
 }
 .product-shot img {
   width: 100%;
@@ -170,6 +175,48 @@
 .product-shot figcaption {
   text-align: center;
   margin-top: 1.25rem;
+}
+.image-viewer {
+  width: min(100rem, calc(100% - 1rem));
+  max-width: none;
+  max-height: 94dvh;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+.image-viewer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.image-viewer::backdrop {
+  background: rgb(0 0 0 / 78%);
+}
+.viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .5rem 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.viewer-toolbar button {
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.viewer-image {
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.viewer-image img {
+  max-width: none;
+}
+html:has(.image-viewer[open]) {
+  overflow: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
   .product-shot img {

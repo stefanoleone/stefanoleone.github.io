@@ -49,6 +49,15 @@
     });
   }
 
+  // Older browsers support dialogs but need a click handler to open them.
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    document.querySelectorAll('.image-opener').forEach(function(button) {
+      button.addEventListener('click', function() {
+        document.getElementById(button.getAttribute('commandfor')).showModal();
+      });
+    });
+  }
+
   // Attribute names and labels match the existing Analytics events.
   document.addEventListener('click', function(event) {
     const link = event.target.closest('a[data-event]');
